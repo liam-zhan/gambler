@@ -1,73 +1,43 @@
-# React + TypeScript + Vite
+# Anti-Gambling Visualizer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Playful PSA that shows how monthly vice spending could grow in sane investments (S&P-ish, treasuries, HY savings, balanced ETF) versus absurd scenarios (CS:GO skins, NVIDIA moon ride, roulette fever). Includes a live roulette mini-game that feeds the chart with your bankroll in real time.
 
-Currently, two official plugins are available:
+Not investment advice. The house always wins.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
+- Input monthly spend on gambling/alcohol/other and choose a time horizon.
+- Toggle scenarios and watch animated comparative growth on a line chart.
+- Absurd scenario callouts (roulette 30-in-a-row is hidden from the chart because it breaks it).
+- Live roulette: pick red/black/green, spin, and see your bankroll line update alongside the investments.
+- Responsive, clean UI with playful copy.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Quick start
+```bash
+npm install
+npm run dev
 ```
+Then open the printed local URL (default http://localhost:5173).
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts
+- `npm run dev` – Vite dev server with HMR.
+- `npm run build` – Type-check and production build.
+- `npm run preview` – Preview the production build.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## How the projections work
+- **S&P-ish index**: 8% avg annual, monthly contributions compounded.
+- **Treasury bonds**: 4.5% annual.
+- **High-yield savings**: 3% annual.
+- **Balanced ETF**: 6% annual.
+- **NVIDIA laser eyes**: High-growth single-stock vibe with periodic corrections.
+- **CS:GO skins**: Volatile sine-wave returns with drawdowns.
+- **Roulette (absurd)**: “Win every day” projection excluded from chart due to size.
+- **Live roulette bankroll**: Uses your total time-horizon spend as bankroll; every spin updates the chart line (house edge built in).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Tech stack
+- React + TypeScript + Vite
+- Chart.js via react-chartjs-2
+- Modern CSS (no UI framework)
+
+## Notes
+- Copy is intentionally playful/snarky to discourage gambling.
+- The math for absurd scenarios is illustrative, not realistic pricing models. The roulette mini-game is RNG-driven with house edge. Not financial advice.***
